@@ -1,0 +1,77 @@
+const int trigPin = 11;
+const int echoPin = 12;
+
+int ledPins[] = {2, 3, 4, 5, 6, 7, 8, 9, 10};
+int numLeds = 9;
+
+void setup() {
+  
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  
+  for (int i = 0; i < numLeds; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+
+  Serial.begin(9600); 
+}
+
+void loop() {
+  long durata;
+  int distanta;
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  durata = pulseIn(echoPin, HIGH);
+
+  distanta = durata * 0.034 / 2;
+
+  Serial.print("Distanta: ");
+  Serial.print(distanta);
+  Serial.println(" cm");
+
+  if (distanta > 18 || distanta <= 0) {
+    opresteToateLedurile();
+  } else if (distanta <= 2) {
+    aprindeLeduri(9); 
+  } else if (distanta <= 4) {
+    aprindeLeduri(8);
+  } else if (distanta <= 6) {
+    aprindeLeduri(7);
+  } else if (distanta <= 8) {
+    aprindeLeduri(6);
+  } else if (distanta <= 10) {
+    aprindeLeduri(5);
+  } else if (distanta <= 12) {
+    aprindeLeduri(4);
+  } else if (distanta <= 14) {
+    aprindeLeduri(3);
+  } else if (distanta <= 16) {
+    aprindeLeduri(2);
+  } else if (distanta <= 18) {
+    aprindeLeduri(1);
+  }
+
+  delay(100);
+}
+
+void aprindeLeduri(int numar) {
+  for (int i = 0; i < numLeds; i++) {
+    if (i < numar) {
+      digitalWrite(ledPins[i], HIGH);
+    } else {
+      digitalWrite(ledPins[i], LOW);
+    }
+  }
+}
+
+void opresteToateLedurile() {
+  for (int i = 0; i < numLeds; i++) {
+    digitalWrite(ledPins[i], LOW);
+  }
+}
